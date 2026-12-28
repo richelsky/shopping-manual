@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>买东西之前，先看这一页 · 采购与使用参考手册</title>
+<style>
+:root{
+  --bg:#f3efe6;
+  --paper:#fffdf8;
+  --ink:#23211c;
+  --ink2:#4d483e;
+  --muted:#7d7668;
+  --line:#e2dac9;
+  --line2:#d3c9b3;
+  --accent:#3f6b58;
+  --accent2:#8a6a45;
+  --ok-bg:#e2efe6; --ok-fg:#2c6a4d;
+  --part-bg:#f6ecd5; --part-fg:#8a5c17;
+  --no-bg:#f6e0da; --no-fg:#9c3a29;
+  --todo-bg:#e5e9f0; --todo-fg:#465570;
+  --add-bg:#dff0ee; --add-fg:#1c6a68;
+  --new-bg:#e9e2f3; --new-fg:#56418c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{
+  background:
+    radial-gradient(1200px 500px at 15% -10%, #faf7ef 0%, transparent 60%),
+    radial-gradient(900px 400px at 95% 0%, #efe9da 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+  font-size:15.5px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif}
+
+/* ===== top nav ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(243,239,230,.9);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:15px;letter-spacing:.04em;white-space:nowrap;color:var(--ink)}
+.brand i{font-style:normal;color:var(--accent);margin-right:6px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;min-width:0;flex:1 1 auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{
+  flex:0 0 auto;text-decoration:none;color:var(--ink2);font-size:13px;
+  padding:5px 11px;border-radius:999px;white-space:nowrap;transition:.18s;
+}
+.nav a:hover{background:#e9e2d2;color:var(--ink)}
+.nav a.on{background:var(--ink);color:#fbf8f1}
+
+/* ===== hero（精简：只留统计行） ===== */
+.hero{max-width:1080px;margin:0 auto;padding:22px 20px 16px}
+.stats{display:flex;flex-wrap:wrap;gap:8px 32px}
+.stat b{display:block;font-size:22px;line-height:1.15;font-weight:700;color:var(--ink)}
+.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
+
+/* ===== section ===== */
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sec{padding:36px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+.sec-no{font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.1em;min-width:28px}
+.sec-title{font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.sec-desc{color:var(--ink2);max-width:760px;margin:0 0 26px 44px;font-size:14.5px}
+.sec-desc b{color:var(--ink);font-weight:600}
+@media(max-width:640px){.sec-desc{margin-left:0}}
+
+/* ===== filter ===== */
+.filterbar{
+  position:sticky;top:52px;z-index:40;
+  background:rgba(243,239,230,.94);backdrop-filter:blur(8px);
+  padding:12px 0 10px;border-bottom:1px solid var(--line);
+  margin-bottom:26px;
+}
+.filterbar-in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fbtn{
+  border:1px solid var(--line2);background:transparent;color:var(--ink2);
+  font:inherit;font-size:13px;padding:4px 12px;border-radius:999px;cursor:pointer;transition:.15s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.fbtn:hover{background:#ebe4d4}
+.fbtn.on{background:var(--ink);border-color:var(--ink);color:#fbf8f1}
+.fbtn i{font-style:normal;font-size:11px;opacity:.65}
+.search{
+  margin-left:auto;display:flex;align-items:center;gap:6px;
+  border:1px solid var(--line2);border-radius:999px;padding:3px 12px;background:var(--paper);
+}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:13px;width:150px;color:var(--ink)}
+.search svg{flex:0 0 auto;opacity:.5}
+@media(max-width:700px){.search{margin-left:0;width:100%}.search input{width:100%}}
+
+/* ===== cards ===== */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px 16px;transition:border-color .18s, box-shadow .18s, transform .18s;
+}
+.card:hover{border-color:var(--line2);box-shadow:0 6px 22px rgba(60,48,30,.07);transform:translateY(-1px)}
+.card.hide,.sec.hide{display:none}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:2px}
+.card h3{font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);padding-top:2px}
+.chip{
+  flex:0 0 auto;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:6px;
+  letter-spacing:.04em;white-space:nowrap;margin-top:2px;
+}
+.chip.ok{background:var(--ok-bg);color:var(--ok-fg)}
+.chip.part{background:var(--part-bg);color:var(--part-fg)}
+.chip.no{background:var(--no-bg);color:var(--no-fg)}
+.chip.todo{background:var(--todo-bg);color:var(--todo-fg)}
+.chip.add{background:var(--add-bg);color:var(--add-fg)}
+.chip.new{background:var(--new-bg);color:var(--new-fg)}
+.quote{
+  margin:8px 0 0;font-size:13px;color:var(--muted);line-height:1.65;
+  padding-left:10px;border-left:2px solid var(--line2);
+}
+.quote b{font-weight:600;color:var(--ink2);margin-right:4px}
+.note{margin-top:9px;font-size:14px;color:var(--ink2)}
+.better{
+  margin-top:11px;padding:9px 12px 9px 12px;background:#f8f4ea;border-radius:8px;
+  font-size:13.5px;color:var(--ink2);border-left:3px solid var(--accent);
+}
+.better b{display:inline-block;font-weight:700;color:var(--accent);margin-right:6px;font-size:12px;letter-spacing:.06em}
+.card.v-no{border-color:#e6c9c0}
+.card.v-add{border-style:dashed;border-color:#a9d3cf}
+.card.v-new{border-color:#d6c9e8}
+
+/* ===== roster (moto) ===== */
+.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.roster{grid-template-columns:1fr}}
+.ro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ro h3{font-size:15.5px;font-weight:700;margin-bottom:4px}
+.ro h3 span{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tag{
+  font-size:12.5px;padding:2px 9px;border-radius:6px;background:#f1ebdd;
+  color:var(--ink2);border:1px solid #e7deca;line-height:1.7;
+}
+.tag.hot{background:#e2efe6;border-color:#c8e0d0;color:var(--ok-fg)}
+.ro p{font-size:13.5px;color:var(--ink2)}
+
+/* ===== ranked / errors ===== */
+.rank{display:flex;flex-direction:column;gap:10px}
+.rk{
+  display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px;
+}
+.rk .n{font-family:"Songti SC","Noto Serif SC",serif;font-size:26px;font-weight:700;color:#c9bda6;line-height:1.2}
+.rk.bad .n{color:#c0705f}
+.rk h3{font-size:15.5px;font-weight:700;margin-bottom:3px}
+.rk h3 code{font-family:inherit;font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+.rk p{font-size:14px;color:var(--ink2)}
+.rk p b{color:var(--no-fg);font-weight:600}
+.todo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:760px){.todo-list{grid-template-columns:1fr}}
+.td{background:#eef1f6;border:1px solid #d5ddea;border-radius:12px;padding:14px 18px}
+.td h4{font-size:14px;font-weight:700;color:var(--todo-fg);margin-bottom:3px}
+.td p{font-size:13.5px;color:var(--ink2)}
+
+/* ===== gaps ===== */
+.gaps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.gaps{grid-template-columns:1fr}}
+.gap{background:var(--paper);border:1px dashed #a9d3cf;border-radius:14px;padding:18px 20px}
+.gap h3{font-size:15px;font-weight:700;color:var(--add-fg);margin-bottom:8px}
+.gap ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.gap li{font-size:14px;color:var(--ink2);padding-left:16px;position:relative}
+.gap li::before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--add-fg);opacity:.7}
+.gap li b{color:var(--ink);font-weight:600}
+
+/* ===== checklist ===== */
+.check{background:var(--ink);color:#f4efe3;border-radius:18px;padding:28px 30px;margin-top:8px}
+.check h3{font-size:19px;font-weight:700;margin-bottom:14px;letter-spacing:.03em}
+.check ol{list-style:none;counter-reset:q;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+@media(max-width:760px){.check ol{grid-template-columns:1fr}}
+.check li{counter-increment:q;position:relative;padding-left:32px;font-size:14px;color:#d9d2c2}
+.check li::before{
+  content:counter(q);position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;
+  background:rgba(255,255,255,.1);color:#f4efe3;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:3px;
+}
+.check li b{color:#fffdf6;font-weight:600}
+
+/* ===== footer ===== */
+footer{max-width:1080px;margin:50px auto 0;padding:22px 20px 46px;border-top:1px solid var(--line2);color:var(--muted);font-size:12.5px;line-height:1.9}
+footer b{color:var(--ink2);font-weight:600}
+
+@media print{
+  .topbar,.filterbar{display:none}
+  body{background:#fff}
+  .card,.rk,.ro,.pr{break-inside:avoid;box-shadow:none;transform:none}
+  .grid,.roster{grid-template-columns:1fr}
+  .check{background:#fff;color:#000;border:1px solid #999}
+  .check li{color:#000}.check li b{color:#000}.check li::before{background:#eee;color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand serif"><i>◆</i>采购参考手册</div>
+    <nav class="nav" id="nav">
+      <a href="#s1">药箱</a>
+      <a href="#s2">窗帘面料</a>
+      <a href="#s3">厨房家清</a>
+      <a href="#s4">护肤个护</a>
+      <a href="#s5">五金紧固</a>
+      <a href="#s6">胶粘胶带</a>
+      <a href="#s7">电工辅料</a>
+      <a href="#s8">眼镜镜片</a>
+      <a href="#s9">电池轮胎</a>
+      <a href="#s10">摩旅装备</a>
+      <a href="#s11">摩托车</a>
+      <a href="#s12">纠错榜</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="stats" id="stats"></div>
+</header>
+
+<main class="wrap">
+
+<div class="filterbar">
+  <div class="filterbar-in">
+    <button class="fbtn on" data-f="all">全部 <i id="c-all"></i></button>
+    <button class="fbtn" data-f="ok">成立 <i id="c-ok"></i></button>
+    <button class="fbtn" data-f="part">部分成立 <i id="c-part"></i></button>
+    <button class="fbtn" data-f="no">有误 <i id="c-no"></i></button>
+    <button class="fbtn" data-f="todo">待补依据 <i id="c-todo"></i></button>
+    <button class="fbtn" data-f="add">建议补 <i id="c-add"></i></button>
+    <button class="fbtn" data-f="new">新入 <i id="c-new"></i></button>
+    <label class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7d7668" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" placeholder="搜型号、成分、关键词…">
+    </label>
+  </div>
+</div>
+
+<section class="sec" id="s1">
+  <div class="sec-head"><div class="sec-no">01</div><h2 class="sec-title serif">家庭药箱</h2></div>
+  <p class="sec-desc">内服、外用、急救分开看。原清单 13 条：保留 3 条，修正 8 条，有误 1 条，另补 2 条、移入创可贴 1 条。最要紧的一句：最不该缺的两样，恰恰没写。</p>
+  <div class="grid" data-grid="yao"></div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-head"><div class="sec-no">02</div><h2 class="sec-title serif">窗帘与面料</h2></div>
+  <p class="sec-desc">窗帘 11 条加一条衣料。价格、辅料、遮光率、轨道都对路；错得明显的是高温定型那条，以及把「绒布、高精密」一棍子打死。</p>
+  <div class="grid" data-grid="textile"></div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-head"><div class="sec-no">03</div><h2 class="sec-title serif">厨房与家清</h2></div>
+  <p class="sec-desc">锅、百洁布、消毒液、空调清洗剂、除味除菌。共同毛病是把「辅助品」当主力：消毒要分病原，清洗剂洗不到风轮。</p>
+  <div class="grid" data-grid="kitchen"></div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-head"><div class="sec-no">04</div><h2 class="sec-title serif">护肤与个护</h2></div>
+  <p class="sec-desc">保湿四件（你确认都是美版）+ 凡士林、驱蚊。保湿四件只给了标题和价格，按成分表和单价过了遍，也标了各自不该指望什么。</p>
+  <div class="grid" data-grid="care"></div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sec-head"><div class="sec-no">05</div><h2 class="sec-title serif">五金紧固与工具</h2></div>
+  <p class="sec-desc">螺丝、螺栓、内六角。就三句话：受力看强度等级，环境看材质牌号，工具看公差。</p>
+  <div class="grid" data-grid="hw"></div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-head"><div class="sec-no">06</div><h2 class="sec-title serif">胶粘剂与胶带</h2></div>
+  <p class="sec-desc">十种胶加一卷布基胶带。那张「1 到 10 排名」是营销体，整段重写成「选胶五问」；每种胶只写它真正擅长的场景和不该用的地方。</p>
+  <div class="grid" data-grid="glue"></div>
+</section>
+
+<section class="sec" id="s7">
+  <div class="sec-head"><div class="sec-no">07</div><h2 class="sec-title serif">电工与辅料</h2></div>
+  <p class="sec-desc">接线端子、醋酸胶布、植绒胶布、珍珠棉管。原清单只写了名字，这里每样补上用途、买什么规格、别拿它干什么。</p>
+  <div class="grid" data-grid="elec"></div>
+</section>
+
+<section class="sec" id="s8">
+  <div class="sec-head"><div class="sec-no">08</div><h2 class="sec-title serif">眼镜与镜片</h2></div>
+  <p class="sec-desc">材质选 MR-8 的方向对。要改的是「按品牌一刀切」和「折射率越高越好」两个隐含前提；变色片还有一条硬伤：车内不触发。</p>
+  <div class="grid" data-grid="lens"></div>
+</section>
+
+<section class="sec" id="s9">
+  <div class="sec-head"><div class="sec-no">09</div><h2 class="sec-title serif">电池与轮胎</h2></div>
+  <p class="sec-desc">一个排序有笔误又缺维度，我不越俎代庖；一个牌子都对，但方法比名单重要。</p>
+  <div class="grid" data-grid="battery"></div>
+</section>
+
+<section class="sec" id="s10">
+  <div class="sec-head"><div class="sec-no">10</div><h2 class="sec-title serif">摩旅装备</h2></div>
+  <p class="sec-desc">原清单三件，我没实测过，好坏不评；但三件离一套装备差得远，按风险把框架补齐比补牌子有用。</p>
+  <div class="grid" data-grid="moto"></div>
+</section>
+
+<section class="sec" id="s11">
+  <div class="sec-head"><div class="sec-no">11</div><h2 class="sec-title serif">摩托车</h2></div>
+  <p class="sec-desc">35 个车型，原稿是平铺的。按用途重新分成四组，顺手把「顶杆机」「弯梁碟刹」「150 等降价」这几条背后的道理写清楚。</p>
+  <div class="roster" id="roster"></div>
+  <div class="check" style="margin-top:14px">
+    <h3 class="serif">选车之前先回答这五个问题</h3>
+    <ol>
+      <li>谁骑、多高多重、<b>每天多少公里</b>？通勤 20 公里内和每天 80 公里，选出来的是两种车。</li>
+      <li>有没有坡、拉不拉货、上不上快速路？<b>顶杆机的价值只在低扭和皮实</b>，不拉货就体会不到。</li>
+      <li>停车条件：有没有棚、怕不怕刮？没棚的，<b>水冷踏板和贵车都是负担</b>。</li>
+      <li>当地网点：最近的服务站几公里？<b>小众车坏一次等配件一周</b>，这就是「别买小众」的全部理由。</li>
+      <li>预算按<b>落地价</b>算：裸车+税+保险+上牌。150 及以下免购置税，<b>150 整就是那条线</b>。</li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="sec" id="s12">
+  <div class="sec-head"><div class="sec-no">12</div><h2 class="sec-title serif">纠错榜</h2></div>
+  <p class="sec-desc">按「用错代价」从高到低排。前两条是药，用错会出事；中间几条是会多花钱或买错东西；最后是表述不严谨。</p>
+  <div class="rank" id="rank"></div>
+  <p class="sec-desc" style="margin:28px 0 0">另外有四条不是错，是<b>缺依据</b>，我没替你编，需要你自己补：</p>
+  <div class="todo-list" id="todos"></div>
+</section>
+
+<div class="gaps" style="margin-top:26px">
+  <div class="gap">
+    <h3>药箱缺口 · 建议补进清单</h3>
+    <ul>
+      <li><b>口服补液盐 III</b>　腹泻呕吐第一优先，比蒙脱石散重要一个量级</li>
+      <li><b>对乙酰氨基酚</b>　胃病、孕妇、儿童的退烧首选</li>
+      <li><b>体温计</b>　电子或耳温，水银的别留</li>
+      <li><b>创可贴 / 无菌纱布 / 棉签 / 生理盐水</b>　冲洗比消毒重要</li>
+      <li><b>奥洛他定滴眼液</b>　过敏性结膜炎</li>
+      <li><b>半年清一次过期药</b>，儿童剂量按体重算，不看年龄</li>
+    </ul>
+  </div>
+  <div class="gap">
+    <h3>摩旅装备框架 · 按最坏情况配</h3>
+    <ul>
+      <li><b>雨</b>　分体式雨衣雨裤 &gt; 斗篷；裤脚收口、反光条、鞋套</li>
+      <li><b>冷</b>　保暖层、防风层、手套、护膝</li>
+      <li><b>摔</b>　头盔（3C/ECE 22.06）、护具看 CE EN 1621 等级、骑行靴</li>
+      <li><b>坏</b>　补胎工具、打气筒、搭电宝、基本工具、保险丝</li>
+      <li><b>夜</b>　灯光、反光贴、头灯</li>
+      <li><b>耗</b>　水、能量补给、充电宝、证件、现金</li>
+    </ul>
+  </div>
+</div>
+
+
+</main>
+
+<footer>
+  <p><b>怎么用这一页</b>　下单前用上面的筛选或搜索查一眼；卡片里「原话」是你原来写的，「更优做法」是校正后的结论。</p>
+  <p><b>免责</b>　药品部分只是把清单里的说法按说明书和公开用药常识过了一遍，不构成医疗建议。处方药、儿童用药、孕期哺乳期用药，一律先问医生或药师；症状加重、发热超过三天、黑便、脱水，直接去医院。</p>
+  <p><b>来源</b>　家用药品清单（2025.01.03）· 买家宝典（09.20）· 摩旅装备（07.03）· 摩托车（10.20）　|　整理于 2026-12-28</p>
+</footer>
+
+<script>
+const DATA = [
+{s:"yao",n:"布洛芬",v:"ok",q:"布洛芬",t:"退烧止痛的常备主力，NSAID 里相对温和。但它和洛索洛芬钠是同一类，不能叠加；空腹、胃溃疡、肾病、孕晚期、阿司匹林哮喘者慎用或不用。",b:"退烧优先对乙酰氨基酚和布洛芬二选一；要交替至少隔 4–6 小时，别同时吃。"},
+{s:"yao",n:"对乙酰氨基酚（清单没有，补）",v:"add",q:"",t:"胃肠友好，是孕妇、儿童、胃病人的退烧首选，也是「乙酰半胱氨酸解毒」说的那个「中毒」的主角。",b:"每日不超过 2g 更稳（说明书上限 4g）；很多复方感冒药已经含它，同吃会叠加过量。"},
+{s:"yao",n:"洛索洛芬钠",v:"part",q:"非甾体抗炎药",t:"它是前药，起效快、镇痛强，但属于处方药，强度高于布洛芬，老人、胃病、肾病、心血管风险人群的副作用也更明显。",b:"家里常备到布洛芬就够了；洛索洛芬留给医生开，别和布洛芬一起吃。"},
+{s:"yao",n:"蒙脱石散",v:"part",q:"亦可碾碎涂抹口腔溃疡；作用机制吸水，不可用于感染者腹泻（上吐下泻）",t:"涂口腔溃疡有小的临床研究支持（调糊外敷），能做但不是一线。腹泻方面你说对了一半：它是吸附剂，对病毒性水样泻只能算辅助；发热、脓血便这类侵袭性/细菌性腹泻才不该用，会拖慢病原排出。",b:"和别的口服药间隔不是半小时，是 1–2 小时；腹泻第一件事是补液，不是止泻。"},
+{s:"yao",n:"口服补液盐 III（清单没有，补）",v:"add",q:"",t:"腹泻、呕吐真正救命的是它。脱水比腹泻本身危险，尤其是老人和小孩。",b:"按说明冲，别自己兑糖盐水；一次腹泻补 100–200ml，少量多次。"},
+{s:"yao",n:"盐酸小檗碱（黄连素）",v:"part",q:"先蒙脱石散半小时服用",t:"口服吸收差，对细菌性肠炎的证据一般，不是「天然抗生素」。G6PD 缺乏（蚕豆病）、孕妇、儿童不用。",b:"它和蒙脱石散都算辅助，别把希望押在这两个上；真细菌感染要医生开抗生素。"},
+{s:"yao",n:"铝碳酸镁",v:"part",q:"饭后用，饮酒提前用",t:"餐后 1–2 小时、睡前或反酸时嚼服是对的。「饮酒提前用」不成立：它只中和胃酸，不防醉、不护肝、不防胃出血，反而可能掩盖症状。",b:"护胃靠别空腹喝、别超量；酒后反酸再嚼，别把它当解酒药。"},
+{s:"yao",n:"奥美拉唑",v:"part",q:"奥美拉唑",t:"抑酸主力，但只该短期用。餐前 30–60 分钟；反酸烧心两周不缓解，或出现吞咽困难、黑便、消瘦，要查，不是加量。",b:"长期吃有低镁、B12 缺乏、骨质疏松、肠道感染风险，别当保健品吃。"},
+{s:"yao",n:"氯雷他定 / 西替利嗪",v:"ok",q:"氯雷他定片 西替利嗪 二代抗组胺",t:"过敏一线，选对了。西替利嗪偏嗜睡（放晚上），氯雷他定基本不困；两个别叠加。",b:"荨麻疹、过敏性鼻炎够用；开车前优先氯雷他定。"},
+{s:"yao",n:"红霉素软膏",v:"part",q:"红霉素软膏",t:"被高估的「万能膏」。凡士林基质本身就保湿，红霉素耐药率高，对多数皮肤菌效果有限。",b:"小擦伤预防感染用莫匹罗星或夫西地酸；眼睛用眼膏不是软膏；别大面积长期涂。"},
+{s:"yao",n:"碘伏 / 碘酊 / 聚维酮碘 / 络合碘",v:"part",q:"碘伏 碘酊 聚维酮碘 络合碘，烧伤烫伤脸上慎用",t:"这四个名字是一类东西的不同叫法。碘酊含酒精、有刺激、要脱碘，破损皮肤和黏膜禁用；碘伏（聚维酮碘）刺激小、黏膜可用（稀释）。甲状腺病、碘过敏慎用。",b:"烫伤先流动冷水冲 15–20 分钟；二度以上创面别涂有色消毒剂，颜色会挡住医生判断深度。也别涂牙膏酱油。"},
+{s:"yao",n:"左氧氟沙星",v:"ok",q:"喹诺酮类老人小孩慎用",t:"你说轻了：18 岁以下、孕妇哺乳禁用；老人有肌腱断裂、QT 延长风险；普通腹泻和感冒根本不需要它。",b:"口服抗生素必须处方，家里不该常备，更不该自己开吃。"},
+{s:"yao",n:"乙酰半胱氨酸",v:"part",q:"祛痰,对乙酰氨基酚中毒.....哮喘患者禁用",t:"祛痰成立，哮喘慎用/禁用也成立。但「对乙酰氨基酚中毒」用的是静脉 N-乙酰半胱氨酸，家里那盒泡腾片的剂量和途径都不同，不能当解毒剂。",b:"祛痰按说明书；怀疑药物过量直接去医院，别在家灌泡腾片。"},
+{s:"yao",n:"福尔可定",v:"no",q:"作用类似于氨溴索，祛痰止咳",t:"这句是错的。福尔可定是中枢性镇咳药（阿片类，可待因的近亲），不是祛痰药；有痰时压住咳嗽会让痰滞留，痰多、哮喘、儿童慎用。",b:"祛痰用氨溴索或乙酰半胱氨酸；镇咳是另一码事，而且它是处方药，不该当常备。"},
+{s:"yao",n:"邦迪创可贴",v:"part",q:"美国邦迪创可贴",t:"品牌没问题，但创可贴透气性一般，只适合小而浅的伤口。",b:"化脓、深伤口、动物咬伤别贴；贴之前先冲洗消毒。"},
+{s:"textile",n:"柯桥 / 涤纶底布",v:"ok",q:"浙江柯桥纺织品；底布都是聚酯纤维就是涤纶",t:"柯桥是全国最大的窗帘布集散地，但它是市场不是工厂，里面也分档次。涤纶底布这条对，市面上九成窗帘都是涤纶。",b:"别迷信「柯桥发货」，看小样和克重更实在。"},
+{s:"textile",n:"拿货价与零售翻倍",v:"part",q:"中等品质十几块一米，高档四十多一米，零售翻一倍",t:"布价大致在这个区间，但零售价里含测量、加工、轨道、安装，翻一倍算正常甚至偏良心。",b:"砍价别砍布，砍辅料和加工费；让商家列一张布+辅料+加工+安装的明细。"},
+{s:"textile",n:"配饰（帘头 / 扎球 / 流苏 / 花边）",v:"ok",q:"都不需要",t:"成立。这些是纯装饰，也是利润最高的部分。",b:"要设计感靠布本身的垂感和颜色，不靠花边。"},
+{s:"textile",n:"罗马环 / 布带 / 铅线",v:"part",q:"罗马环几十块一大包；布带三五毛一米；铅线六七毛一米",t:"价格对。但罗马环要按杆径选内径；铅线垂感好却含铅，儿童房别用；布带要买有纺带，无纺布带洗两次就碎。",b:"加工前问一句「布带是有纺还是无纺」，比省那几毛钱重要。"},
+{s:"textile",n:"棉麻 / 雪尼尔，不要绒布、高精密",v:"part",q:"选棉麻 雪尼尔（克重1200-1400），不要选绒布 高精密",t:"克重不是越高越好，1200–1400g 的雪尼尔偏厚，难洗、吸灰。高精密不是坏布，是涤纶高支高密，遮光垂感都好，只是偏亮。绒布吸灰，但遮光隔音强，卧室反而合适。",b:"按遮光率和房间选，不按黑名单选；先要小样看手感和透光。"},
+{s:"textile",n:"颜色",v:"ok",q:"不要拼色，不要亮色，选奶咖 米杏 淡灰",t:"成立，低饱和纯色耐看也耐脏，跟装修风格不打架。",b:"同一个房间的几幅别有色差，拿小样在自然光下看。"},
+{s:"textile",n:"遮光率",v:"ok",q:"卧室90% 客厅儿童房75% 投影仪90%",t:"对。补一条：遮光优先选黑丝夹层，慎选涂层，涂层便宜但味大、会老化开裂。",b:"对光敏感的睡眠障碍选 95% 以上；客厅没必要上全遮光，白天要透光。"},
+{s:"textile",n:"褶皱 2 倍",v:"ok",q:"褶皱倍数默认两倍",t:"常规就是 1.8–2 倍，2 倍饱满，窗宽超过 3 米可以用 1.8 省布。",b:"1.5 倍以下会显得平，别为了省布压到 1.5。"},
+{s:"textile",n:"高温定型",v:"no",q:"可有可无，洗几次就没了，一般包高温定型",t:"「洗几次就没了」不成立。正规的高温记忆定型是热塑定型，耐洗；一洗就没的是低价定型或者高温水洗加烘干。定型决定褶皱的「骨相」和垂感。",b:"该做，但别被加价几百；问清是「记忆定型」还是随便蒸一下。"},
+{s:"textile",n:"轨道",v:"ok",q:"铝合金静音滑轨，内嵌窗帘盒，交叉轨道用最简单的直轨交叉",t:"方向对。静音要问滑轮材质和轨道壁厚；交叉是为了中间不漏光，用直轨交叉，别上弯轨和蛇形轨。",b:"装修阶段就预留内嵌窗帘盒，后期加轨道很丑。"},
+{s:"textile",n:"挂钩",v:"part",q:"不选四爪钩，选 S 钩或者带调节钩",t:"四爪钩便宜、能调褶皱，缺点是洗时容易脱；S 钩和调节钩方便，但更依赖布带质量。",b:"关键是有纺布带，挂钩是次要的；布带一烂，什么钩都白搭。"},
+{s:"textile",n:"羊毛：不必追纯羊毛，可买羊毛包芯纱",v:"ok",q:"羊毛衣服不必追求纯羊毛，可买羊毛包芯纱，外面一圈羊毛，中间一根锦纶长丝",t:"成立。包芯纱外圈羊毛、芯是锦纶长丝，手感和保暖接近羊毛，强度、抗起球、保形都好一截，价格还低。纯羊毛保暖透气确实更好，但易缩水、贴身容易扎。",b:"看成分标上的羊毛含量和微米数：贴身选美利奴 19.5 微米以下；别为「100% 羊毛」多花两三倍钱，除非你要的就是纯羊毛的手感。"},
+{s:"kitchen",n:"3M 洁力豆",v:"part",q:"橙色防摩擦 绿色刷铁锅",t:"3M 百洁布按颜色分粗细，绿色偏重污，橙色偏防刮，方向对。",b:"绿色那面别刷不粘锅；涂层锅用海绵或软面。"},
+{s:"kitchen",n:"小林一滴消臭元",v:"ok",q:"小林制药一滴消臭元",t:"马桶消臭，滴一滴盖味，对。",b:"它是消臭不是清洁，别替掉洁厕剂。"},
+{s:"kitchen",n:"安速空调清洗剂",v:"part",q:"安速空调清洗剂",t:"泡沫只能洗到散热片表面，真正脏的在风轮和接水盘。",b:"断电操作、冲干净；用了两年以上的空调建议找人拆洗。"},
+{s:"kitchen",n:"风倍清除菌喷雾",v:"part",q:"日本宝洁风倍清除菌喷雾",t:"织物除菌除味可以，但不能替代清洗，对霉菌没有长效。",b:"喷完要晾干；床品、内衣还是得洗。"},
+{s:"kitchen",n:"铁锅：卢润 / 维亿",v:"ok",q:"便宜好用铁锅 卢润 维亿",t:"铁锅没什么玄学，就是一块铁加一层油膜。几十块和几百块差别在工艺（旋压还是锻打、厚度、是否氮化防锈），不在牌子。卢润、维亿这两个厂牌我没实测过，不评好坏，但「便宜好用」这个方向成立。",b:"熟铁轻薄、适合爆炒；生铁厚重、蓄热好；氮化铁防锈好打理。别买带涂层的「不粘铁锅」；电磁炉要平底加厚。开锅养锅比牌子重要。"},
+{s:"kitchen",n:"消毒：复合双链季铵盐",v:"part",q:"消毒 复合双链季铵盐",t:"季铵盐对细菌和包膜病毒有效、刺激低，日常台面、玩具、地板都能用。但它杀不了诺如、轮状这类无包膜病毒和芽孢，也不能和肥皂、阴离子洗涤剂混用，混了直接失效。",b:"分场景：日常表面用季铵盐；处理呕吐物、诺如、宠物粪便用含氯消毒剂（84）并通风。配比看标签浓度，别凭感觉倒。"},
+{s:"care",n:"凡士林晶冻 / 护唇膏",v:"ok",q:"美国凡士林晶冻 和 护唇膏",t:"封闭保湿，便宜大碗，对。",b:"别涂烫伤创面（封住散热）；护唇用纯晶冻就够。"},
+{s:"care",n:"索耶驱蚊乳液 177ml",v:"ok",q:"美国索耶驱蚊乳液177ml",t:"派卡瑞丁 20%，世卫和 CDC 都推荐的成分，比 DEET 温和。",b:"2 岁以下慎用；先涂防晒再涂驱蚊；别涂孩子的手。"},
+{s:"care",n:"丝塔芙 大白罐 · 舒润保湿霜 550g · 99元",v:"new",q:"Cetaphil丝塔芙大白罐面霜舒润保湿霜全家用持久滋润含烟酰胺550g 99元",t:"价格核过：550g 卖 99 元是好价，官方日常在 128 上下。美版新版成分：水、甘油、矿脂（第 3 位）、硅油、向日葵籽油、甜扁桃油、泛醇、烟酰胺、维 E，封闭锁水路线，无香精、无尼泊金酯。烟酰胺和泛醇都是低浓度配角，别指望美白；国行 550g 备案成分表里没有烟酰胺，你这罐美版有。",b:"收到看罐身成分表，冲着「烟酰胺」三个字没必要多花钱，这罐的价值就是便宜大碗的基础封闭保湿。油皮上脸薄涂；550g 开罐后按 6–12 个月用完，用挖勺别直接上手。"},
+{s:"care",n:"适乐肤 C乳 · 神经酰胺屏障修护润肤乳 473ml · 78元",v:"new",q:"CeraVe适乐肤 全天候保湿修复滋润乳液 C乳神经酰胺473ml 78元（美版）",t:"价格核过：473ml 78 元算好价。美版成分：水、甘油、辛酸/癸酸甘油三酯、鲸蜡硬脂醇、鲸蜡醇、硅油、泛醇、三重神经酰胺 NP/AP/EOP、烟酰胺、透明质酸钠、胆固醇、植物鞘氨醇、维 E；无矿脂、无香精、无尼泊金酯，MVE 缓释，质地清爽，脸和身体两用。烟酰胺同样是低浓度配角，别指望美白。",b:"和大白罐不是二选一：要极干封闭选大白罐，要脸上清爽、补神经酰胺选 C乳；极干皮冬天单用 C乳可能不够，后面叠一层霜或蓝罐。泵头比挖罐卫生。"},
+{s:"care",n:"适乐肤 修复膏 蓝罐 340g · 125元",v:"new",q:"适乐肤CeraVe Healing Ointment万用修复膏舒缓干燥340g蓝罐 125元",t:"价格核过：340g 125 元很划算。它不是普通凡士林：46.5% 矿脂打底，加了神经酰胺、胆固醇、泛醇、水解透明质酸，无香精无羊毛脂，官方定位是 8 小时物理屏障，干裂、脱屑、嘴唇、手肘脚跟都能涂，擦伤后完整皮肤也能用。",b:"和你清单里的凡士林晶冻定位重叠：日常防干裂凡士林够用，蓝罐多出来的钱买的是修护成分和不那么糊的肤感。油皮别上脸过夜；感染、渗液的伤口别封。340g 太大，按开封 12 个月算，得全家一起用才用得完。"},
+{s:"care",n:"Sundance 防晒唇膏 SPF50 · 4.8g · 20元",v:"new",q:"德国sundance唇膏保湿滋润淡纹50倍户外使用4.8g 20元",t:"价格核过：4.8g 代购 20 元算正常，dm 德国门店本来就卖一两欧，Sundance 是 dm 的自有品牌，不是杂牌。SPF50、纯素，无矿油无石蜡无尼泊金酯，防晒剂用的是 DHHB、Tinosorb S、Uvinul T150 这一代广谱成分，不是老式氧苯酮路线，另配了维 E 和牛油果油。",b:"「淡纹」别当真：防晒只能让唇纹不再被晒深，已经有的纹去不掉。它适合摩旅、骑行、滑雪、海边这种暴晒场景，每 2 小时补涂一次；日常防干裂，凡士林或普通无色唇膏就够。化学防晒剂，吃喝前擦掉；别当睡前润唇膏；唇炎破了停用。"},
+{s:"hw",n:"钛合金螺丝要买 TC4",v:"ok",q:"钛合金螺丝要买tc4规格",t:"TC4（Ti-6Al-4V）是航空级钛合金，强度够；纯钛 TA1/TA2 强度低，只适合装饰。市场坑在「纯钛充 TC4」。",b:"钛和铝、碳纤维接触会电偶腐蚀，要隔离；装钛螺丝涂防咬合剂，别干拧。"},
+{s:"hw",n:"受力件用 8.8 镀镍 / 镀铬",v:"part",q:"核心受力用螺栓性能等级8.8镀镍或者镀铬",t:"受力件按强度等级选 8.8 / 10.9 / 12.9 是对的，但表面处理更推荐镀锌、达克罗、发黑；高强度件电镀铬有氢脆风险，必须驱氢。民用 8.8 足够，别盲目上 12.9（脆）。",b:"拧多紧按扭矩表来，不是越紧越好；生锈环境优先 316 或达克罗。"},
+{s:"hw",n:"非受力用 304 不锈钢",v:"ok",q:"非受力304不锈钢",t:"成立。但 304 在含氯环境（海边、泳池）会点蚀。",b:"户外、海边用 316（A4-70）。"},
+{s:"hw",n:"内六角选达罗克",v:"part",q:"内六角选择达罗克内六角",t:"达罗克算国产里能用的，但内六角拼的是公差和钢材（S2 / CR-V）。",b:"别拿赠送的内六角去拧紧过的钛螺丝，滑丝了更麻烦。"},
+{s:"glue",n:"胶水「1 到 10 排名」",v:"no",q:"乐泰工业胶是天花板…MS聚合物胶…环氧胶…UV无影胶…PUR…无机胶…UV丙烯酸酯胶…厌氧胶…瞬干胶…水性聚氨酯胶",t:"这一段是带货文案，不是排名。胶水没有天花板，只有对症；把十种不同用途的胶排成一列，本身就没有意义。",b:"选胶五问：粘什么基材、受什么力（剪切/剥离/拉伸）、什么环境（水/温/UV/油）、怎么固化（湿气/缺氧/UV/加热/双组分）、要不要拆。"},
+{s:"glue",n:"乐泰 401「不粘手」",v:"part",q:"汉高乐泰401瞬干胶不粘手；3克胶体拉动208吨火车",t:"401 是低白化、低气味的瞬干胶，比 502 适合金属和多孔材料，这点成立。但瞬干胶都脆、不耐水、不耐热，厚层不固化；「3 克拉 208 吨」是特定面积下的剪切实验，民用没意义。",b:"乐泰是真天花板品牌，也是假货最多的品牌之一；买官方渠道，看 TDS 技术数据表。"},
+{s:"glue",n:"MS 聚合物胶",v:"part",q:"业内公认的水下修补标杆，长期浸泡强度依旧稳固",t:"改性硅烷（MS）胶厨卫、户外密封确实好用，但「长期泡水强度稳固」要打折扣，水下固化慢。要结构级防水粘接看聚氨酯或环氧。",b:"MS 胶定位是「密封 + 弹性粘接」，不是承重结构胶。"},
+{s:"glue",n:"环氧胶",v:"ok",q:"异形缝隙和孔洞修复神器，固化后坚硬如铁，可打磨钻孔",t:"描述基本对，填缝、异形件、可打磨钻孔都是它的活。",b:"它脆、怕 UV、配比要准；固化前 24 小时内别受力。"},
+{s:"glue",n:"UV 无影胶",v:"ok",q:"玻璃与光学制品修复，固化后超高透光",t:"对，前提是基材透光。",b:"不透光的基材（金属、深色塑料）照不进去，别指望它。"},
+{s:"glue",n:"厌氧胶（螺纹胶）",v:"ok",q:"机械螺纹固定，防松防漏防锈",t:"对，靠缺氧固化，只对金属紧固件有效。",b:"塑料螺纹不行；要拆的螺丝别用高强度（红），用中低强度（蓝/紫）。"},
+{s:"glue",n:"反应型聚氨酯胶（PUR）",v:"ok",q:"适配极端低温，零下数十度仍有韧性",t:"PUR 湿气固化，耐低温、韧性好，对。",b:"未固化前怕水；开瓶后保质期短，别囤大桶。"},
+{s:"glue",n:"无机胶",v:"part",q:"耐上千度高温，阻燃耐酸碱",t:"耐温是真的，但脆、收缩大、耐水差。",b:"只适合高温静止件（缸体、排气管、窑炉），别拿它粘受力件。"},
+{s:"glue",n:"水性聚氨酯胶",v:"part",q:"无毒无味，适合家庭及儿童用品",t:"低味低 VOC 对，但耐水耐热不如溶剂型和双组分，粘接强度也有上限。",b:"儿童手工、纸布木材可以；承重、泡水场景别用。"},
+{s:"glue",n:"施敏打硬 Super X",v:"ok",q:"日本施敏打硬super X万能胶",t:"Cemedine 的改性硅烷/环氧类万能胶，金属、塑料、陶瓷都能粘。",b:"Super X 下面型号很多（如 8008），认准型号和基材，不是一瓶通吃。"},
+{s:"glue",n:"美国大猩猩布基胶带",v:"ok",q:"美国大猩猩强力修补布基胶带",t:"布基加厚胶，管道、地板、临时固定都行。",b:"长期户外 UV 会老化残胶，别当永久修补。"},
+{s:"elec",n:"万可（WAGO）接线端子",v:"ok",q:"德国万可接线端子",t:"家装、灯具接线神器，免拧、可靠。",b:"必须装在接线盒里，不能承力、不能当明线接头；国产仿品多，买正规渠道。"},
+{s:"elec",n:"醋酸胶布（醋酸布胶带）",v:"add",q:"醋酸胶布",t:"原清单只写了名字。醋酸布胶带耐高温、绝缘、服帖，缠线束、包插头、修耳机线、发动机舱走线都用它，撕得动、不残胶。",b:"宽度 15–19mm 最常用，一卷能用几年；粘性看胶层，丙烯酸胶耐温更好。普通 PVC 电工胶带便宜但不耐高温。"},
+{s:"elec",n:"植绒胶布（绒布胶带）",v:"add",q:"植绒胶布",t:"原清单只写了名字。表面植绒的布基胶带，缠线束、贴饰板接缝、座椅滑轨，防异响、防刮擦，汽车内饰常用。",b:"只防磨防响，不能当绝缘胶带、不耐高压；买 19mm 或 25mm 宽一卷够用。"},
+{s:"elec",n:"珍珠棉管（EPE 护套管）",v:"add",q:"珍珠棉管",t:"原清单只写了名字。EPE 珍珠棉管，套管子、货架、车架、栏杆用，防撞防磕，顺带保温。",b:"按内径买，别按外径；套车架选 20mm 以上加厚款；户外长期晒会粉化，一年多换一次。"},
+{s:"lens",n:"全真 / 明月 1.71 PMC 渐进片",v:"ok",q:"全真明月只推荐明月1.71PMC渐进片",t:"国产渐进片里这两个能打。但渐进片舒适度七成靠验光、瞳距瞳高和通道选择，品牌只占三成。",b:"找会测瞳高的验光师，比换品牌重要；第一次戴渐进别选太窄的通道。"},
+{s:"lens",n:"环球 / 天润",v:"ok",q:"环球 天润",t:"国产老牌，性价比路线，和全真、明月同一档。",b:"同价位看膜层和售后，不看门店装修。"},
+{s:"lens",n:"亚克力 vs MR-8",v:"part",q:"不要买万新和明月的亚克力，选mr-8",t:"MR-8 是三井的 1.60 聚氨酯，阿贝数 42、抗冲击好，是 1.60 里的优等生，方向对。但万新、明月也有 MR-8 产品线，别把品牌和材质混为一谈。",b:"认材质（MR-8 / MR-174），不认品牌一刀切；下单前问清「基材是什么」。"},
+{s:"lens",n:"变色镜片",v:"part",q:"变色贵的五彩缤纷变色400元左右；国产1.74廉价只推全真商务膜变、康耐特瞬非膜变",t:"变色分基变（便宜、有底色、慢）和膜变（快、底色浅），400 左右是膜变入门价。补一条硬伤：变色片在车内不触发，挡风玻璃挡掉了紫外线。",b:"开车别指望变色片，配一副偏光墨镜；室内长时间戴，选底色浅的膜变。"},
+{s:"lens",n:"1.74 与康耐特莱宝膜",v:"ok",q:"非变色 康耐特莱宝膜",t:"莱宝膜是膜层，耐磨防污，OK。但 1.74 阿贝数只有 33 左右，边缘色散明显。",b:"600 度以下 MR-8 够用；800 度以上再考虑 1.74，同时接受边缘像差。"},
+{s:"battery",n:"21700 全极耳排序",v:"todo",q:"21700全极耳 50xg>50pl>=rs50>50pl",t:"这条我没法替你验：末尾 50pl 重复了，排序也没标维度（容量、内阻、倍率、循环）。全极耳的价值是低内阻、高倍率、发热小，高容量型倍率未必高，储能和电摩取向不同，排序就会变。",b:"补上每款的容量/内阻/持续放电/循环数据再排序。我没实测过，不硬评。"},
+{s:"battery",n:"新能源轮胎",v:"part",q:"朝阳一号ev pro，双星ev95（性价比高），玲珑sport master（综合最强，具体型号查欧盟网站）",t:"这三个确实是国产里能打的，但「综合最强」太满。电车胎的约束是车重和瞬时扭矩，要低滚阻、高载重、静音棉；玲珑 Sport Master 偏操控，湿地和耐磨看具体规格。",b:"按方法选：欧盟标签三项（滚阻/湿地/噪音）+ DOT 生产日期 + 载重指数和速度级别；国产胎按规格比，别按品牌一刀切。"},
+{s:"moto",n:"尾箱 万里豪 36N",v:"todo",q:"尾箱 万里豪36N",t:"万里豪 36N 我没实测过，不评好坏。",b:"验货看四点：锁芯顺不顺、底座是否匹配你的货架、密封条压不压得住、装满后跑 60 码有没有异响。36L 装半盔加雨衣差不多。"},
+{s:"moto",n:"护具 onesagain",v:"todo",q:"护具 onesagain",t:"这个牌子我没实测过，不评好坏。",b:"别认牌子认认证：看护背、护肩、护膝有没有 CE EN 1621 等级标（Level 1 / 2），有没有可调绑带，穿着能不能弯下腰。"},
+{s:"moto",n:"雨衣雨裤 游点",v:"todo",q:"游点雨衣雨裤",t:"游点我没实测过，不评好坏。但选「分体雨衣雨裤」这个方向是对的。",b:"验货看：裤脚收不收口、有没有反光条、袖口是不是双层、面料是涂层还是透气膜。斗篷式直接排除，兜风还容易卷车轮。"},
+{s:"moto",n:"装备框架（按风险补齐）",v:"add",q:"",t:"原清单只有三件。摩旅装备按最坏情况配，不按平均情况配。",b:"顺序：先保命（头盔、护具、雨具），再保车（补胎、打气、搭电），最后才是舒服的（尾箱、支架、坐垫）。"},
+];
+
+/* roster */
+const ROSTER = [
+  {t:"跨骑通路", sub:"125 / 150　拉货·山路·实用", hot:["豪爵125-8Y（顶杆机）","豪爵EH150S","豪爵DKS150","五羊本田新威领150","五羊本田悍影150","本田雄帅150","本田帅影150","本田CB150S","新大洲本田CBF150R","建设雅马哈YBR150Z","雅马哈飞致150","轻骑铃木悍骏QS150"],
+   p:"顶杆机（125-8Y）：低扭强、皮实、便宜，震动大、高速一般，拉货和山路才用得上它的好。本田 150 通路五兄弟基本同平台不同壳，买当地网点多、便宜的。飞致 150 低油耗大油箱，但配置素、价格高。"},
+  {t:"跨骑玩乐 / 入门拉力", sub:"不是干活的车", hot:["豪爵NK150S","豪爵DL150","豪爵DN150","恒舰S1"],
+   p:"NK150S 偏玩具，DL150 是入门拉力，恒舰 S1 便宜但小众、网点少。这一组的共同点是：买之前先确认当地能不能修。"},
+  {t:"弯梁", sub:"省油·好上手　弯梁优先碟刹", hot:["雅马哈凌骏115","豪爵UD110","豪爵UH110","本田威武110","大阳100","铃木US"],
+   p:"弯梁优先碟刹成立：前碟是底线，鼓刹热衰减、湿滑差。威武 110「19 款优于 21 款」、大阳 100「不要 110」这两条你没写原因，见待补依据。"},
+  {t:"踏板 125", sub:"通勤代步", hot:["雅马哈旭鹰125","豪爵USR125","豪爵悦星125","豪爵VF125","豪爵ADX125","光阳KS125","本田Square X125"],
+   p:"通勤看座桶、平踏、油箱、网点、ABS。VF 最便宜，USR / ADX 是豪爵 ESS 平台，光阳 KS125 打性价比，Square X125 是玩乐向小踏板。"},
+  {t:"150 水冷踏板", sub:"原稿标注：等降价", hot:["豪爵UHR150","豪爵UFR150","本田NWT150（平踏）","光阳Racing H150（龙骨）","升仕150X","比亚乔Medley155"],
+   p:"四款标了「等降价」，这个判断成立：150 水冷踏板这两年溢价高，新车上市一年内不买。平踏（NWT）实用，龙骨（Racing H）压弯好，先想清楚要装什么。"}
+];
+
+/* errors */
+const ERRORS = [
+  {bad:true, h:"福尔可定是镇咳药，不是祛痰药", c:"原话：作用类似于氨溴索，祛痰止咳", p:"福尔可定是中枢性镇咳药，<b>阿片类，可待因的近亲</b>。有痰时压住咳嗽会让痰滞留，用错代价最高，而且它是处方药。"},
+  {bad:true, h:"乙酰半胱氨酸泡腾片不能解对乙酰氨基酚中毒", c:"原话：对乙酰氨基酚中毒", p:"解毒用的是<b>静脉 N-乙酰半胱氨酸</b>，剂量和给药途径完全不同。家里那盒泡腾片只能按说明书祛痰。"},
+  {bad:false, h:"窗帘高温定型不是「洗几次就没」", c:"原话：可有可无，洗几次就没了", p:"正规高温记忆定型是热塑定型，<b>耐洗</b>。一洗就没的是低价定型或者高温水洗加烘干。这条会让你把该花的钱省错地方。"},
+  {bad:false, h:"铝碳酸镁「饮酒提前用」不护胃", c:"原话：饭后用，饮酒提前用", p:"它只中和胃酸，<b>不防醉、不护肝、不防胃出血</b>，反而可能掩盖症状。"},
+  {bad:false, h:"红霉素软膏不是万能消炎膏", c:"原话：红霉素软膏", p:"耐药率高，<b>凡士林基质才是主要作用</b>。小擦伤用莫匹罗星或夫西地酸，眼睛用眼膏。"},
+  {bad:false, h:"胶水「1 到 10 排名」是营销体", c:"原话：乐泰工业胶是天花板；3 克拉 208 吨", p:"胶没有天花板，只有对症。那句话是<b>特定粘接面积下的剪切实验</b>，民用没有意义。"},
+  {bad:false, h:"蒙脱石散间隔半小时偏短", c:"原话：先蒙脱石散半小时服用", p:"吸附剂会把别的药一起吸走，<b>间隔 1–2 小时</b>更稳。"},
+  {bad:false, h:"蒙脱石散「不可用于感染者腹泻」说得太粗", c:"原话：不可用于感染者腹泻（上吐下泻）", p:"<b>病毒性水样泻可以辅助，细菌性、侵袭性才不该用</b>。上吐下泻不等于细菌感染。"}
+];
+
+const TODOS = [
+  {h:"威武110：19 款优于 21 款", p:"你没写原因。是电喷、刹车、轮毂还是装配？补上才能复现；买二手时也要核对年款。"},
+  {h:"大阳弯梁 100 不要 110", p:"同理，缺原因。是动力平台、配件还是口碑？" },
+  {h:"21700 全极耳排序", p:"笔误（50pl 重复）+ 缺维度。储能和电摩取向不同，排序会变；我没实测过，不硬评。"},
+  {h:"摩旅三件（万里豪36N / onesagain / 游点）", p:"我没实测过，只给了验货方法，不评好坏。"}
+];
+
+const VNAME = {ok:"成立", part:"部分成立", no:"有误", todo:"待补依据", add:"建议补", new:"新入"};
+
+/* render */
+const sections = {};
+document.querySelectorAll("[data-grid]").forEach(el => { sections[el.dataset.grid] = el; });
+DATA.forEach(d => {
+  const el = sections[d.s];
+  if(!el) return;
+  const div = document.createElement("div");
+  div.className = "card v-" + d.v;
+  div.dataset.v = d.v;
+  div.dataset.k = (d.n + " " + (d.q||"") + " " + d.t + " " + (d.b||"")).toLowerCase();
+  div.innerHTML =
+    '<div class="card-top"><h3>' + d.n + '</h3><span class="chip ' + d.v + '">' + VNAME[d.v] + '</span></div>' +
+    (d.q ? '<p class="quote"><b>原话</b>' + d.q + '</p>' : '') +
+    '<p class="note">' + d.t + '</p>' +
+    (d.b ? '<div class="better"><b>更优做法</b>' + d.b + '</div>' : '');
+  el.appendChild(div);
+});
+
+/* stats */
+const cnt = {all:DATA.length, ok:0, part:0, no:0, todo:0, add:0, new:0};
+DATA.forEach(d => cnt[d.v]++);
+document.getElementById("stats").innerHTML =
+  '<div class="stat"><b>' + cnt.all + '</b><span>条判定</span></div>' +
+  '<div class="stat"><b>' + cnt.ok + '</b><span>原本就成立</span></div>' +
+  '<div class="stat"><b>' + cnt.part + '</b><span>部分成立 · 要修正</span></div>' +
+  '<div class="stat"><b>' + cnt.no + '</b><span>有误</span></div>' +
+  '<div class="stat"><b>' + cnt.todo + '</b><span>待补依据</span></div>' +
+  '<div class="stat"><b>' + cnt.add + '</b><span>建议补进清单</span></div>' +
+  '<div class="stat"><b>' + cnt.new + '</b><span>新入</span></div>';
+Object.keys(cnt).forEach(k => { const el = document.getElementById("c-" + k); if(el) el.textContent = cnt[k]; });
+
+/* roster */
+document.getElementById("roster").innerHTML = ROSTER.map(r =>
+  '<div class="ro"><h3>' + r.t + '<span>' + r.sub + '</span></h3>' +
+  '<div class="tags">' + r.hot.map(x => '<span class="tag' + (r.t.indexOf("150")>-1 ? " hot" : "") + '">' + x + '</span>').join("") + '</div>' +
+  '<p>' + r.p + '</p></div>'
+).join("");
+
+/* errors */
+document.getElementById("rank").innerHTML = ERRORS.map((e,i) =>
+  '<div class="rk' + (e.bad ? " bad" : "") + '"><div class="n serif">' + (i+1) + '</div><div><h3>' + e.h + '<code>' + e.c + '</code></h3><p>' + e.p + '</p></div></div>'
+).join("");
+document.getElementById("todos").innerHTML = TODOS.map(t =>
+  '<div class="td"><h4>' + t.h + '</h4><p>' + t.p + '</p></div>'
+).join("");
+
+/* filter + search */
+let curF = "all", curQ = "";
+const cards = Array.from(document.querySelectorAll(".card"));
+function apply(){
+  cards.forEach(c => {
+    const okF = curF === "all" || c.dataset.v === curF;
+    const okQ = !curQ || c.dataset.k.indexOf(curQ) > -1;
+    c.classList.toggle("hide", !(okF && okQ));
+  });
+  document.querySelectorAll("[data-grid]").forEach(g => {
+    const sec = g.closest(".sec");
+    const any = g.querySelector(".card:not(.hide)");
+    sec.classList.toggle("hide", !any);
+  });
+}
+document.querySelectorAll(".fbtn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".fbtn").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); curF = b.dataset.f; apply();
+}));
+document.getElementById("q").addEventListener("input", e => {
+  curQ = e.target.value.trim().toLowerCase(); apply();
+});
+
+/* nav highlight */
+const navLinks = Array.from(document.querySelectorAll("#nav a"));
+const secEls = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if(en.isIntersecting){
+      navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+    }
+  });
+}, {rootMargin:"-70px 0px -70% 0px"});
+secEls.forEach(s => s && io.observe(s));
+</script>
+</body>
+</html>
