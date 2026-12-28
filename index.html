@@ -55,12 +55,6 @@ body{
 .nav a:hover{background:#e9e2d2;color:var(--ink)}
 .nav a.on{background:var(--ink);color:#fbf8f1}
 
-/* ===== hero（精简：只留统计行） ===== */
-.hero{max-width:1080px;margin:0 auto;padding:22px 20px 16px}
-.stats{display:flex;flex-wrap:wrap;gap:8px 32px}
-.stat b{display:block;font-size:22px;line-height:1.15;font-weight:700;color:var(--ink)}
-.stat span{font-size:11.5px;color:var(--muted);letter-spacing:.08em}
-
 /* ===== section ===== */
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 .sec{padding:36px 0 8px}
@@ -75,7 +69,7 @@ body{
 .filterbar{
   position:sticky;top:52px;z-index:40;
   background:rgba(243,239,230,.94);backdrop-filter:blur(8px);
-  padding:12px 0 10px;border-bottom:1px solid var(--line);
+  padding:16px 0 12px;border-bottom:1px solid var(--line);
   margin-bottom:26px;
 }
 .filterbar-in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -221,9 +215,7 @@ footer b{color:var(--ink2);font-weight:600}
   </div>
 </div>
 
-<header class="hero">
-  <div class="stats" id="stats"></div>
-</header>
+
 
 <main class="wrap">
 
@@ -491,14 +483,6 @@ DATA.forEach(d => {
 /* stats */
 const cnt = {all:DATA.length, ok:0, part:0, no:0, todo:0, add:0, new:0};
 DATA.forEach(d => cnt[d.v]++);
-document.getElementById("stats").innerHTML =
-  '<div class="stat"><b>' + cnt.all + '</b><span>条判定</span></div>' +
-  '<div class="stat"><b>' + cnt.ok + '</b><span>原本就成立</span></div>' +
-  '<div class="stat"><b>' + cnt.part + '</b><span>部分成立 · 要修正</span></div>' +
-  '<div class="stat"><b>' + cnt.no + '</b><span>有误</span></div>' +
-  '<div class="stat"><b>' + cnt.todo + '</b><span>待补依据</span></div>' +
-  '<div class="stat"><b>' + cnt.add + '</b><span>建议补进清单</span></div>' +
-  '<div class="stat"><b>' + cnt.new + '</b><span>新入</span></div>';
 Object.keys(cnt).forEach(k => { const el = document.getElementById("c-" + k); if(el) el.textContent = cnt[k]; });
 
 /* roster */
