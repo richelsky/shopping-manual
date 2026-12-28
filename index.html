@@ -82,18 +82,6 @@ body{
 .sec-desc b{color:var(--ink);font-weight:600}
 @media(max-width:640px){.sec-desc{margin-left:0}}
 
-/* ===== principles ===== */
-.principles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-@media(max-width:760px){.principles{grid-template-columns:1fr}}
-.pr{
-  background:var(--paper);border:1px solid var(--line);border-radius:14px;
-  padding:20px 22px 18px;position:relative;overflow:hidden;
-}
-.pr::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);opacity:.85}
-.pr .no{font-family:"Songti SC","Noto Serif SC",serif;font-size:30px;line-height:1;color:var(--line2);font-weight:700;float:right;margin-left:12px}
-.pr h3{font-size:16.5px;font-weight:700;margin-bottom:6px;color:var(--ink)}
-.pr p{font-size:14px;color:var(--ink2)}
-
 /* ===== filter ===== */
 .filterbar{
   position:sticky;top:52px;z-index:40;
@@ -235,7 +223,6 @@ footer b{color:var(--ink2);font-weight:600}
   <div class="topbar-in">
     <div class="brand serif"><i>◆</i>采购参考手册</div>
     <nav class="nav" id="nav">
-      <a href="#s0">总原则</a>
       <a href="#s1">药箱</a>
       <a href="#s2">窗帘</a>
       <a href="#s3">螺丝与胶</a>
@@ -261,20 +248,6 @@ footer b{color:var(--ink2);font-weight:600}
 </header>
 
 <main class="wrap">
-
-<!-- 0 principles -->
-<section class="sec" id="s0">
-  <div class="sec-head"><div class="sec-no">00</div><h2 class="sec-title serif">先立六条总原则</h2></div>
-  <p class="sec-desc">下面每一条判定，都是拿这六条尺子量出来的。先把尺子摆在这，后面看卡片就快了。<b>清单里大部分「哪个好」的问题，其实都是「什么场景」没拆。</b></p>
-  <div class="principles">
-    <div class="pr"><span class="no serif">01</span><h3>先拆场景，再问哪个好</h3><p>窗帘分卧室、客厅、投影；轮胎分油车、电车；药分退烧、腹泻、过敏；摩托分通勤、载货、摩旅、玩乐。场景不拆，结论必错。</p></div>
-    <div class="pr"><span class="no serif">02</span><h3>看参数和标准，不看天花板文案</h3><p>螺丝看性能等级和牌号，护具看 CE 等级，轮胎看欧盟标签和 DOT，镜片看基材与折射率，胶看基材、受力、环境、固化条件。</p></div>
-    <div class="pr"><span class="no serif">03</span><h3>品牌只决定下限，渠道决定真假</h3><p>乐泰、3M、万可、索耶这类「指定品牌」的东西，假货比真货多。买官方旗舰或授权店，比换来换去换牌子重要。</p></div>
-    <div class="pr"><span class="no serif">04</span><h3>耗材按频率乘单价算</h3><p>窗帘辅料、药、胶，单价低，但要么用量大、要么会过期。囤货的边界是保质期，不是折扣力度。</p></div>
-    <div class="pr"><span class="no serif">05</span><h3>医疗清单第一原则是少而准</h3><p>处方药不自备，抗生素不自服，镇咳不等于祛痰。家里最缺的，往往是最便宜的那几样：补液盐、对乙酰氨基酚、体温计。</p></div>
-    <div class="pr"><span class="no serif">06</span><h3>「排行榜」默认打折看</h3><p>胶水没有天花板，只有对症；「3 克拉 208 吨」是特定粘接面积下的剪切实验，民用没有参考意义。</p></div>
-  </div>
-</section>
 
 <div class="filterbar">
   <div class="filterbar-in">
